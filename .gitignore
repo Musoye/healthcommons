@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build & preview outputs
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Supabase CLI local artifacts
+.supabase/
+supabase/.temp/
+
+# Deployment CLI local state
+.vercel/
+.netlify/
+
+# Testing & coverage
+coverage/
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & TypeScript caches
+*.log
+npm-debug.log*
+*.tsbuildinfo
+.cache/
+
+# Internal planning documents excluded from commits
+docs/PRD.md
