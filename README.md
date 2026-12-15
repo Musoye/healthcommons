@@ -59,14 +59,16 @@ Run the migrations in exact order inside your Supabase **SQL Editor** (or via `s
 10. `supabase/seed.sql`
 
 ### 3. Configure Environment Variables
-Copy `.env.example` to `.env` and populate your **public** Supabase values from **Project Settings → API**:
+Copy `.env.example` to `.env` and populate your **public** Supabase values from **Project Settings → API Keys** (or the **Connect** dialog):
 
 ```env
 VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_ANON_KEY=your-public-anon-key
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key-here
 ```
 
-> **Security Rule:** Never place `SUPABASE_SERVICE_ROLE_KEY` in `.env` or frontend code. `src/lib/supabase.ts` actively rejects `service_role` JWTs and `sb_secret_` keys if accidentally configured.
+*(Legacy `VITE_SUPABASE_ANON_KEY` is also automatically supported as a fallback if your project uses legacy JWT keys.)*
+
+> **Security Rule:** Never place a Supabase Secret key (`sb_secret_...`) or legacy `service_role` key in `.env` or frontend code. `src/lib/supabase.ts` actively rejects both if accidentally configured.
 
 ### 4. Start the Local Dev Server
 
@@ -118,11 +120,12 @@ Paste [tests/sql/verify_rls_and_policy.sql](tests/sql/verify_rls_and_policy.sql)
 
 ---
 
-## Cloud Deployment (Vercel / Netlify + Supabase)
+## Cloud Deployment (Cloudflare Pages / Vercel / Netlify + Supabase)
 
 1. **Backend:** Keep your hosted Supabase project with migrations `0001`–`0009` applied and verify 0 warnings in **Supabase Dashboard → Advisors (Security & Performance)**.
-2. **Frontend (Vercel):** Connect the repository to Vercel (uses `vercel.json` for SPA route rewrites), set build command `npm run build`, output directory `dist`, and configure `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY`.
-3. **Frontend (Netlify):** Connect the repository to Netlify (uses `public/_redirects` for SPA route rewrites), set build command `npm run build`, publish directory `dist`, and configure the same two public `VITE_` variables.
+2. **Frontend (Cloudflare Pages):** Connect the repository under **Workers & Pages → Pages**, set build command `npm run build`, output directory `dist` (uses `public/_redirects` for SPA routing), and set `NODE_VERSION=22`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` (or `VITE_SUPABASE_ANON_KEY`).
+3. **Frontend (Vercel):** Connect the repository to Vercel (uses `vercel.json` for SPA route rewrites), set build command `npm run build`, output directory `dist`, and configure `VITE_SUPABASE_URL` + `VITE_SUPABASE_PUBLISHABLE_KEY` (or `VITE_SUPABASE_ANON_KEY`).
+4. **Frontend (Netlify):** Connect the repository to Netlify (uses `public/_redirects` for SPA route rewrites), set build command `npm run build`, publish directory `dist`, and configure the same two public `VITE_` variables.
 
 ---
 

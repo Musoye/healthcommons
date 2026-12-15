@@ -20,10 +20,10 @@ This folder contains the PostgreSQL migrations and synthetic seed data for Healt
    8. `supabase/migrations/0008_governance_review_rpcs.sql`
    9. `supabase/migrations/0009_audit_triggers.sql`
 3. Run `supabase/seed.sql` in the SQL Editor to populate the default synthetic organisation, 3 health domains, 7 controlled research purposes, `cpbac-v1.0.0`, 4 synthetic datasets, and 4 synthetic consent records.
-4. Go to **Project Settings → API** and copy:
+4. Go to **Project Settings → API Keys** (or the **Connect** dialog) and copy:
    - **Project URL** → `VITE_SUPABASE_URL`
-   - **anon / publishable key** → `VITE_SUPABASE_ANON_KEY`
-5. Copy `.env.example` in the repo root to `.env` and paste those two values. **Never put the `service_role` key in `.env`.**
+   - **Publishable key (`sb_publishable_...`)** → `VITE_SUPABASE_PUBLISHABLE_KEY` *(legacy `anon` key as `VITE_SUPABASE_ANON_KEY` is also supported)*
+5. Copy `.env.example` in the repo root to `.env` and paste those two values. **Never put a Secret key (`sb_secret_...`) or legacy `service_role` key in `.env`.**
 6. *(Recommended for quick local demos)* Under **Authentication → Providers → Email**, you may disable "Confirm email" in your dev/demo project so newly registered test accounts can sign in immediately.
 
 ---
